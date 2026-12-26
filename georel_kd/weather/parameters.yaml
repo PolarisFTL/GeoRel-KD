@@ -1,0 +1,194 @@
+fog:
+  gamma: 0.1
+  field_grid:
+  - 9
+  - 12
+  blur_fraction: 0.025
+  band_parameters:
+    RGB:
+      k: 1.0
+    Blue:
+      k: 1.0
+    Green:
+      k: 1.0
+    Red:
+      k: 1.0
+    Red Edge:
+      k: 1.0
+    Near Infrared:
+      k: 1.0
+  levels:
+    Fog-Light:
+      tau:
+      - 0.12
+      - 0.25
+    Fog-Medium:
+      tau:
+      - 0.3
+      - 0.55
+    Fog-Heavy:
+      tau:
+      - 0.6
+      - 0.9
+rain:
+  reference_size:
+  - 1600
+  - 1300
+  band_parameters:
+    RGB:
+      nu_multiplier: 1.0
+      alpha_multiplier: 1.0
+    Blue:
+      nu_multiplier: 1.0
+      alpha_multiplier: 1.0
+    Green:
+      nu_multiplier: 1.0
+      alpha_multiplier: 1.0
+    Red:
+      nu_multiplier: 1.0
+      alpha_multiplier: 1.0
+    Red Edge:
+      nu_multiplier: 1.0
+      alpha_multiplier: 1.0
+    Near Infrared:
+      nu_multiplier: 1.0
+      alpha_multiplier: 1.0
+  levels:
+    Rain-Light:
+      coverage:
+      - 0.0005
+      - 0.0015
+      streak_length:
+      - 2
+      - 5
+      nu:
+      - 0.01
+      - 0.03
+      alpha:
+      - 0.05
+      - 0.12
+    Rain-Medium:
+      coverage:
+      - 0.0015
+      - 0.0035
+      streak_length:
+      - 3
+      - 8
+      nu:
+      - 0.03
+      - 0.06
+      alpha:
+      - 0.08
+      - 0.18
+    Rain-Heavy:
+      coverage:
+      - 0.0035
+      - 0.007
+      streak_length:
+      - 4
+      - 10
+      nu:
+      - 0.05
+      - 0.09
+      alpha:
+      - 0.12
+      - 0.25
+compound:
+  FogRain-Medium:
+    tau:
+    - 0.25
+    - 0.45
+    coverage:
+    - 0.001
+    - 0.0025
+    rain_level: Rain-Medium
+  FogRain-Heavy:
+    tau:
+    - 0.45
+    - 0.7
+    coverage:
+    - 0.0025
+    - 0.005
+    rain_level: Rain-Heavy
+global_seed: 2026
+domain:
+  domain: relative DN
+  rgb_linearization: approximate_srgb
+  band_low: 0
+  train_max_headroom: 1.05
+  airlight_train_quantile: P99.5
+  airlight_scene_quantile: 0.97
+  airlight_scene_weight: 0.35
+  airlight_scene_margin: 0.08
+  airlight_max: 0.985
+  band_overrides: {}
+fitted:
+  RGB:
+    uint8:
+      low: 0
+      high: 255
+      prior_dn:
+      - 235
+      - 228
+      - 236
+      storage_max: 255
+      linearize: true
+  Blue:
+    uint16:
+      low: 0
+      high: 65535
+      prior_dn:
+      - 33536
+      storage_max: 65535
+      linearize: false
+  Green:
+    uint16:
+      low: 0
+      high: 65535
+      prior_dn:
+      - 47360
+      storage_max: 65535
+      linearize: false
+  Red:
+    uint16:
+      low: 0
+      high: 65535
+      prior_dn:
+      - 47040
+      storage_max: 65535
+      linearize: false
+  Red Edge:
+    uint16:
+      low: 0
+      high: 65535
+      prior_dn:
+      - 45632
+      storage_max: 65535
+      linearize: false
+  Near Infrared:
+    uint16:
+      low: 0
+      high: 65535
+      prior_dn:
+      - 46144
+      storage_max: 65535
+      linearize: false
+detector_bounds:
+  RGB:
+    lo: 41.0
+    hi: 234.0
+  Blue:
+    lo: 4352.0
+    hi: 33472.0
+  Green:
+    lo: 5120.0
+    hi: 47360.0
+  Red:
+    lo: 4736.0
+    hi: 47040.0
+  Red Edge:
+    lo: 5184.0
+    hi: 45696.0
+  Near Infrared:
+    lo: 4800.0
+    hi: 46144.0
