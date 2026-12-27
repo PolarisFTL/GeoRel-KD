@@ -1,5 +1,7 @@
 # Checkpoint provenance and evaluation
 
+Download the [eight student checkpoints](../README.md#student-checkpoints) from Google Drive or Baidu Netdisk (extraction code `tl12`). The table lists the filenames expected by the evaluation scripts. Each MS-AWD checkpoint covers one band across all nine weather conditions.
+
 ## What the release reproduces
 
 The public code follows the submitted method. All three training paths build their

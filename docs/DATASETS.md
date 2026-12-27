@@ -1,6 +1,10 @@
 # Data preparation
 
-Use the source datasets under their respective terms. This repository contains split IDs, weather parameters and registration transforms. Obtain the imagery and annotations separately.
+Download [CAD-ADD and HazyDet](../README.md#dataset-downloads) from Baidu Netdisk (extraction code `tl12`). Use each dataset under its original terms.
+
+After extraction, check for `data/cad_add/annotations/` or `data/hazydet/annotations/`. Pass the corresponding dataset root as `--data-root`.
+
+## Original sources
 
 | Dataset | Source and scope | COCO category IDs | Input |
 |---|---|---|---|
@@ -8,11 +12,11 @@ Use the source datasets under their respective terms. This repository contains s
 | HazyDet | [Author downloads](https://github.com/GrokCV/HazyDet#hazydet), including the 200 real haze images | 0 car, 1 truck, 2 bus | 800 × 800 |
 | MS-AWD | MS-AWD extends UAV-MATO with eight synthetic weather conditions. See [Shen et al., cited as ref. 47](https://doi.org/10.1109/TITS.2025.3642410). | 1 car, 2 truck | 512 × 512 |
 
-The cited multispectral paper is a bibliographic reference. A public source download for the exact six-band archive could not be verified. Request the original files from the dataset authors if you do not have them.
+To generate MS-AWD, obtain the original six-band images and annotations from the dataset authors.
 
 ## Prepare the roots
 
-Run from the repository root. The first two commands create small annotation views with paths relative to the output directory. Keep each source and its view on the same drive and preserve their relative locations. The last command generates the actual 512-pixel PNG images. Use new output locations.
+Skip this step when using the prepared archives. For the original sources, run the commands from the repository root. The first two commands create small annotation views with paths relative to the output directory. Keep each source and its view on the same drive and preserve their relative locations. The last command generates the actual 512-pixel PNG images. Use new output locations.
 
 ```bash
 python scripts/prepare_detection_data.py --dataset cad_add --data-root sources/cad --output-dir data/cad_add

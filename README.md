@@ -1,6 +1,6 @@
 ### 📖 GeoRel-KD: Geometry-Aware Relational Distillation from Vision Foundation Models for Adverse-Weather Aerial Object Detection
 
-![Submitted to IEEE TGRS](https://img.shields.io/badge/IEEE%20TGRS-Submitted-blue)&ensp; [![Datasets](https://img.shields.io/badge/%F0%9F%9A%97%20Datasets-Preparation-blue)](docs/DATASETS.md)&ensp; [![Models](https://img.shields.io/badge/%F0%9F%94%A5%20Models-Checkpoints-blue)](docs/CHECKPOINTS.md)&ensp; ![visitors](https://visitor-badge.laobi.icu/badge?page_id=PolarisFTL.GeoRel-KD)<br />
+![Submitted to IEEE TGRS](https://img.shields.io/badge/IEEE%20TGRS-Submitted-blue)&ensp; [![Datasets](https://img.shields.io/badge/%F0%9F%9A%97%20Datasets-Download-blue)](#dataset-downloads)&ensp; [![Models](https://img.shields.io/badge/%F0%9F%94%A5%20Models-Download-blue)](#student-checkpoints)&ensp; ![visitors](https://visitor-badge.laobi.icu/badge?page_id=PolarisFTL.GeoRel-KD)<br />
 Zhaowen Chen<sup>1</sup>, [Tianle Fang](https://polarisftl.github.io/)<sup>2,∗</sup>, Jiaquan Shen<sup>3</sup>, Peng Ren<sup>4</sup>, and [Hong Zhang](https://orcid.org/0000-0002-4766-4221)<sup>1,∗</sup><br />
 <sup>1</sup> Fujian Polytechnic Normal University &ensp; <sup>2</sup> Jilin University<br />
 <sup>3</sup> Luoyang Normal University &ensp; <sup>4</sup> China University of Petroleum (East China)<br />
@@ -39,8 +39,8 @@ Can a detector still distinguish a bus from a truck when haze obscures the roof 
 
 #### 📢 News
 
+- Download the [CAD-ADD and HazyDet datasets](#dataset-downloads) and [eight student checkpoints](#student-checkpoints).
 - We have submitted our paper to *IEEE Transactions on Geoscience and Remote Sensing*.
-- The eight student checkpoints are pending release.
 
 #### 🔧 Requirements and Installation
 
@@ -66,15 +66,23 @@ python -m pip install -r requirements.txt
 
 For GPU training, install matching CUDA builds of PyTorch and torchvision before installing [requirements.txt](requirements.txt). On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. The commands below use Bash.
 
+<a id="dataset-downloads"></a>
+
 #### 🚗 Datasets
 
-| Dataset | Input | Train | Val | Test | Data preparation |
-|:--------|:-----:|------:|----:|:-----|:-----------------|
-| CAD-ADD | 512 × 512 | 2,700 | 300 | 700 × 4 + 2,477 real | [Download](https://github.com/KIKYOUWY/TDRE#datasets) · [Guide](docs/DATASETS.md#cad-add) |
-| HazyDet | 800 × 800 | 8,000 | 1,000 | 2,000 synthetic + 200 real | [Download](https://github.com/GrokCV/HazyDet#hazydet) · [Guide](docs/DATASETS.md#hazydet) |
-| MS-AWD | 512 × 512 | 299 | 64 | 64 × 9 per band | [Source and generation](docs/DATASETS.md#ms-awd) |
+Download CAD-ADD and HazyDet from **Baidu Netdisk**. The extraction code (提取码) for all Baidu links is `tl12`.
 
-We count CAD-ADD training scenes once across their four paired views. MS-AWD counts are per band. We train a separate detector for each of the six bands.
+| Dataset | Input | Train | Val | Test | Baidu Netdisk |
+|:--------|:-----:|------:|----:|:-----|:--------------|
+| [CAD-ADD](docs/DATASETS.md#cad-add) | 512 × 512 | 2,700 | 300 | 700 × 4 + 2,477 real | [CAD-ADD.zip](https://pan.baidu.com/s/1ydJsGTxtlhtuZj1u-vSgDA?pwd=tl12) |
+| [HazyDet](docs/DATASETS.md#hazydet) | 800 × 800 | 8,000 | 1,000 | 2,000 synthetic + 200 real | [HazyDet.zip](https://pan.baidu.com/s/1pwLD6agnxA6KN22mRZ2bLg?pwd=tl12) |
+
+We count CAD-ADD training scenes once across their four paired views.
+
+Extract CAD-ADD to `data/cad_add/` and HazyDet to `data/hazydet/`. Both archives are ready to use without conversion. See the [dataset guide](docs/DATASETS.md) for the expected layout, original sources and class IDs.
+
+<details>
+<summary><b>Prepare the datasets from the original sources</b></summary>
 
 Follow the [dataset guide](docs/DATASETS.md) to arrange the original files. Run the command for your dataset from the repository root.
 
@@ -91,6 +99,27 @@ python scripts/prepare_detection_data.py --dataset hazydet \
 python scripts/synthesize_ms_awd.py \
   --data-root sources/multispectral --output-dir data/ms_awd
 ```
+
+</details>
+
+<a id="student-checkpoints"></a>
+
+#### 🔥 Student Checkpoints
+
+Choose either mirror for each D-FINE-S checkpoint. Save the file at the path shown below so the evaluation commands can find it. The Baidu Netdisk extraction code (提取码) is `tl12`.
+
+| Dataset / Band | Save as | Google Drive | Baidu Netdisk |
+|:---------------|:--------|:------------:|:-------------:|
+| CAD-ADD | `weights/cad_add/georel_kd_cad_add_512.pth` | [Download](https://drive.google.com/file/d/1rCwnFzk4Okc5iFYkkyMIiyqXe8PAm42l/view?usp=sharing) | [Download](https://pan.baidu.com/s/1bMWWjyChLTmna2MK7N_gAQ?pwd=tl12) |
+| HazyDet | `weights/hazydet/georel_kd_hazydet_800.pth` | [Download](https://drive.google.com/file/d/10OVC2TmD3BgIdicNwRuH-2QxDk_lhaT9/view?usp=sharing) | [Download](https://pan.baidu.com/s/16oFVNZWlHvpnxWldSIZftQ?pwd=tl12) |
+| MS-AWD · RGB | `weights/ms_awd/georel_kd_RGB.pth` | [Download](https://drive.google.com/file/d/1dVqnKQ_P6NAtd5XHL4k8hQaf8k6cW1li/view?usp=sharing) | [Download](https://pan.baidu.com/s/1ufNxMFes_czwv5Tz99hpTA?pwd=tl12) |
+| MS-AWD · Blue | `weights/ms_awd/georel_kd_Blue.pth` | [Download](https://drive.google.com/file/d/1x3U0IGjqetKXv0JuIIf-fDVDusN-MwfI/view?usp=sharing) | [Download](https://pan.baidu.com/s/10BLflYysYXeNOIjL0FN2Wg?pwd=tl12) |
+| MS-AWD · Green | `weights/ms_awd/georel_kd_Green.pth` | [Download](https://drive.google.com/file/d/1vqpDEJ9Htm7IUbEzRN5gmWcCcJ_LbcOW/view?usp=drive_link) | [Download](https://pan.baidu.com/s/1YBXYuLgPVB4wqQsw0eIqRw?pwd=tl12) |
+| MS-AWD · Red | `weights/ms_awd/georel_kd_Red.pth` | [Download](https://drive.google.com/file/d/1B3uKXkcgOPODWRU_cLCH7kLgHHKgCkb3/view?usp=sharing) | [Download](https://pan.baidu.com/s/16t-Csj-akLRmg6EeGMcUAw?pwd=tl12) |
+| MS-AWD · Red Edge | `weights/ms_awd/georel_kd_Red_Edge.pth` | [Download](https://drive.google.com/file/d/1LZphJ1SJgEbeQPAEx1F9ly-qlaytIXYJ/view?usp=sharing) | [Download](https://pan.baidu.com/s/1Me2Z-92408c-9Eg2CXkidA?pwd=tl12) |
+| MS-AWD · NIR | `weights/ms_awd/georel_kd_Near_Infrared.pth` | [Download](https://drive.google.com/file/d/1hFlUGAIPsU9gfC-OqWTAaPvek4VZbgvr/view?usp=drive_link) | [Download](https://pan.baidu.com/s/1DWbmDftBojdtX7zHEu1sig?pwd=tl12) |
+
+For MS-AWD, download one checkpoint for a single band or all six for `--band all`. See the [checkpoint notes](docs/CHECKPOINTS.md) for training history and evaluation settings.
 
 #### 🎈 Training and Testing
 
@@ -151,7 +180,7 @@ To train in two stages, run `--stage detector` first. Then use `--stage distill`
 
 **Test GeoRel-KD**
 
-The commands below use the filenames in the detector package. To evaluate your own CAD-ADD run, replace the first `--weights` path with `outputs/cad_add/last_ema.pth`.
+The commands below use the paths in the [student checkpoint table](#student-checkpoints). To evaluate your own CAD-ADD run, replace the first `--weights` path with `outputs/cad_add/last_ema.pth`.
 
 ```bash
 # CAD-ADD, all five splits
@@ -173,11 +202,11 @@ Each evaluator saves COCO predictions and `metrics.json`. The default is single-
 
 #### 🔥 Model Performance
 
-| Dataset | Evaluation | Params | FLOPs | AP<sub>50</sub> (%) | AP<sub>75</sub> (%) | AP<sub>50:95</sub> (%) | Weights |
-|:--------|:-----------|-------:|------:|--------------------:|--------------------:|-----------------------:|:--------|
-| [CAD-ADD](configs/cad_add_512.yaml) | 5 splits | 10.22M | 8.70G | 66.43 | 54.37 | **46.44** | Pending |
-| [HazyDet](configs/hazydet_800.yaml) | 2 splits | 10.22M | 19.16G | 67.31 | 55.74 | **48.73** | Pending |
-| [MS-AWD](configs/ms_awd_512_2cls.yaml) | 6 bands | 10.22M | 8.70G | — | — | **52.44** | Pending |
+| Dataset | Evaluation | Params | FLOPs | AP<sub>50</sub> (%) | AP<sub>75</sub> (%) | AP<sub>50:95</sub> (%) |
+|:--------|:-----------|-------:|------:|--------------------:|--------------------:|-----------------------:|
+| [CAD-ADD](configs/cad_add_512.yaml) | 5 splits | 10.22M | 8.70G | 66.43 | 54.37 | **46.44** |
+| [HazyDet](configs/hazydet_800.yaml) | 2 splits | 10.22M | 19.16G | 67.31 | 55.74 | **48.73** |
+| [MS-AWD](configs/ms_awd_512_2cls.yaml) | 6 bands | 10.22M | 8.70G | — | — | **52.44** |
 
 These are manuscript results. We average splits equally on CAD-ADD and HazyDet. On MS-AWD, we average nine weather conditions within each band, then average the six band scores. Params and FLOPs are for one D-FINE-S student. A dash means the manuscript does not report that aggregate.
 
